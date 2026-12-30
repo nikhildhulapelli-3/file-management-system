@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FileDesk | File Management System</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#19283f;font:15px/1.5 system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{background:#182a46;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:750}.logo{background:#72dfbd;color:#163d35;border-radius:12px;width:42px;height:42px;display:grid;place-items:center}nav{display:flex;gap:8px}button{border:0;border-radius:9px;padding:9px 15px}nav button{background:transparent;color:#dce7f8}nav button.active{background:#344967;color:white}main{max-width:1160px;margin:auto;padding:30px 22px}.hero{background:linear-gradient(115deg,#1b3152,#31577d);border-radius:22px;color:white;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font-size:11px;font-weight:750;letter-spacing:2px;text-transform:uppercase;color:#8ae7cc}h1{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-1.7px;margin:10px 0}h2,h3,p{margin-top:0}.hero p{color:#d6e4f5;margin:0;max-width:600px}.art{width:155px;flex-shrink:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}.card,.panel{background:white;border:1px solid #dce4ef;border-radius:16px;box-shadow:0 3px 10px #17274408}.card{padding:20px}.label,.muted{color:#60718a;font-size:13px}.label{font-weight:650}.number{font-size:32px;font-weight:750;margin-top:4px;letter-spacing:-1px}.panel{padding:24px;margin-top:20px}.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.bar h2{margin:0;font-size:22px}.primary{background:#176d62;color:white;font-weight:650}.primary:hover{background:#10594f}.filters{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}input,select{border:1px solid #cbd5e3;background:white;color:#19283f;border-radius:9px;padding:10px 12px;min-width:0}.filters input{flex:1;min-width:160px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #78b6e9;outline-offset:2px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{color:#60718a;font-size:12px;text-transform:uppercase;letter-spacing:.7px;background:#f4f7fb}td,th{padding:13px 12px;border-bottom:1px solid #e4eaf2}td:nth-child(2){font-weight:650}.tag{display:inline-block;background:#e2f4ec;color:#176454;padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700}.action{border:1px solid #d5dfeb;color:#314460;background:white;padding:6px 10px;margin-right:4px}.danger{color:#a22d41}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.grid h3{color:#176d62;margin-bottom:8px}.grid p{margin:0;color:#52637c}pre{background:#182a46;color:#d9f7e9;padding:20px;border-radius:12px;overflow:auto}dialog{border:1px solid #d6dfeb;border-radius:16px;width:min(420px,92vw);padding:24px;color:#19283f;box-shadow:0 15px 60px #14234240}dialog::backdrop{background:#14234270}form label{display:block;font-weight:600;margin:12px 0}form label input{display:block;width:100%;margin-top:5px}.buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}footer{text-align:center;color:#687992;font-size:13px;padding:24px}[hidden]{display:none!important}@media(max-width:620px){main{padding:18px 12px}.hero{padding:22px}.art{display:none}.stats{gap:8px}.card,.panel{padding:12px}.number{font-size:22px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5h7l2 3h9v12H3z"/></svg></span>FileDesk</div><nav><button class="active" id="dashBtn" onclick="view(false)">Dashboard</button><button id="aboutBtn" onclick="view(true)">Project guide</button></nav></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Java Collection Framework project</div><h1>File Management System</h1><p>Organize file records, search by name or ID, and explore how collections keep data easy to manage.</p></div><svg class="art" viewBox="0 0 170 145" aria-hidden="true"><rect x="37" y="12" width="90" height="104" rx="9" fill="#6487aa" transform="rotate(9 82 64)"/><rect x="29" y="15" width="91" height="106" rx="9" fill="#b7d8eb"/><path d="M12 60q0-8 8-8h41l10 12h68q8 0 8 8v54q0 8-8 8H20q-8 0-8-8z" fill="#70dfbd"/><path d="M27 82h100M27 94h70" stroke="#268b75" stroke-width="4" stroke-linecap="round"/></svg></section>
+<section id="dashboard">
+<div class="stats"><div class="card"><div class="label">Total records</div><div class="number" id="count">0</div></div><div class="card"><div class="label">Total size</div><div class="number" id="size">0 KB</div></div><div class="card"><div class="label">File types</div><div class="number" id="types">0</div></div></div>
+<div class="panel"><div class="bar"><h2>File library</h2><button class="primary" onclick="openEditor()">+ Add record</button></div>
+<div class="filters"><input id="search" placeholder="Search by name or ID…" aria-label="Search records" oninput="render()"><select id="sort" aria-label="Sort records" onchange="render()"><option value="id">Sort by ID</option><option value="name">Name A–Z</option><option value="size">Size (largest first)</option></select><select id="filter" aria-label="Filter file type" onchange="render()"><option value="">All types</option></select></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>File name</th><th>Type</th><th>Size</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div><p class="muted" id="summary" style="margin:14px 0 0"></p></div>
+<p class="muted" style="margin-top:16px">Records are saved in this browser. This dashboard manages file information.</p></section>
+<section id="guide" hidden>
+<div class="panel"><h2>Project overview</h2><p>A file management system stores and manages file information. Java collections provide ways to organize records, find them quickly, and display them in order.</p>
+<div class="grid"><div class="card"><h3>HashMap</h3><p>Maps a unique file ID to a record for fast lookup.</p></div><div class="card"><h3>ArrayList</h3><p>Stores an ordered list of records that can be iterated and sorted.</p></div><div class="card"><h3>TreeMap</h3><p>Keeps keys in sorted order for ordered retrieval.</p></div><div class="card"><h3>HashSet</h3><p>Stores unique values, such as file extensions.</p></div></div></div>
+<div class="panel"><h2>Java example</h2><pre><code>import java.util.HashMap;
+
+public class FileManager {
+    public static void main(String[] args) {
+        HashMap&lt;Integer, String&gt; files = new HashMap&lt;&gt;();
+        files.put(101, "notes.pdf");
+        System.out.println(files.get(101));
+        files.remove(101);
+    }
+}</code></pre><p class="muted">The dashboard demonstrates collection concepts with JavaScript and browser storage.</p></div>
+<div class="panel"><h2>System flow</h2><pre>User → Menu → File operations → Collection
+                  ↓
+          Add · Search · Edit · Delete</pre></div></section>
+</main>
+<dialog id="editor"><form id="recordForm"><h2 id="editorTitle">Add record</h2><label>File name<input id="fileName" required maxlength="120" placeholder="notes.pdf"></label><label>Size in KB<input id="fileSize" type="number" min="0" max="1000000000" step="any" required></label><div class="buttons"><button type="button" class="action" onclick="document.getElementById('editor').close()">Cancel</button><button class="primary" type="submit">Save record</button></div></form></dialog>
+<footer>FileDesk · Java Collections Learning Project</footer>
+<script>
+const seed=[{id:101,name:'Database Notes.pdf',size:245},{id:102,name:'Student Data.csv',size:82},{id:103,name:'Project Report.docx',size:516},{id:104,name:'Lecture Slides.pptx',size:1240}];
+let records;try{records=JSON.parse(localStorage.getItem('filedesk-records'))??seed;if(!Array.isArray(records))records=seed}catch{records=seed}
+let editing=null;
+const $=id=>document.getElementById(id);
+const ext=n=>n.includes('.')?(n.split('.').pop().toLowerCase()||'file'):'file';
+function save(){try{localStorage.setItem('filedesk-records',JSON.stringify(records))}catch{alert('Browser storage is unavailable. Changes will last for this session.')}}
+function view(about){$('dashboard').hidden=about;$('guide').hidden=!about;$('dashBtn').classList.toggle('active',!about);$('aboutBtn').classList.toggle('active',about)}
+function render(){
+const types=[...new Set(records.map(r=>ext(r.name)))].sort();
+const old=$('filter').value;$('filter').replaceChildren(new Option('All types',''),...types.map(t=>new Option(t.toUpperCase(),t)));$('filter').value=types.includes(old)?old:'';
+$('count').textContent=records.length;$('size').textContent=Number(records.reduce((a,r)=>a+r.size,0).toFixed(1)).toLocaleString()+' KB';$('types').textContent=types.length;
+let list=records.filter(r=>(r.name+' '+r.id).toLowerCase().includes($('search').value.toLowerCase())&&(!$('filter').value||ext(r.name)===$('filter').value));
+const sort=$('sort').value;list.sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='size'?b.size-a.size:a.id-b.id);
+$('rows').replaceChildren();
+for(const r of list){const tr=document.createElement('tr');for(const value of [r.id,r.name,ext(r.name).toUpperCase(),r.size+' KB']){const td=document.createElement('td');td.textContent=value;tr.append(td)}
+const td=document.createElement('td');for(const [label,cls,fn] of [['Edit','action',()=>openEditor(r.id)],['Delete','action danger',()=>removeRecord(r.id)]]){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;td.append(b)}tr.append(td);$('rows').append(tr)}
+$('summary').textContent='Showing '+list.length+' of '+records.length+' records'+(list.length?'':' · No matching records.');
+}
+function openEditor(id=null){editing=id;const r=records.find(x=>x.id===id);$('editorTitle').textContent=r?'Edit record':'Add record';$('fileName').value=r?r.name:'';$('fileSize').value=r?r.size:'';$('editor').showModal()}
+function removeRecord(id){if(confirm('Delete this record?')){records=records.filter(r=>r.id!==id);save();render()}}
+$('recordForm').onsubmit=e=>{e.preventDefault();const name=$('fileName').value.trim(),size=Number($('fileSize').value);if(!name)return;if(editing!==null){const r=records.find(x=>x.id===editing);r.name=name;r.size=size}else{const id=Math.max(100,...records.map(r=>r.id))+1;records.push({id,name,size})}save();$('editor').close();render()};
+render();
+</script>
+</body></html>
