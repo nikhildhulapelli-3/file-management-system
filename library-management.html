@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StackShelf | Library Management System</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ee;color:#26332e;font:15px/1.5 system-ui,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 14px;font-weight:650}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #75ae91;outline-offset:2px}header{background:#193d32;color:#fff;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:11px;font-size:26px;font-weight:800;letter-spacing:-1px}.logo{width:40px;height:40px;display:grid;place-items:center;background:#cce8ad;color:#214534;border-radius:11px}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:#dbe8da}nav button.active{background:#34594b;color:white}main{max-width:1180px;margin:auto;padding:28px 22px}.hero{background:linear-gradient(110deg,#214637,#416b50);color:white;border-radius:22px;padding:32px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px;overflow:hidden}.eyebrow{color:#cce8ad;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:750}h1{font-size:clamp(30px,4.5vw,49px);line-height:1.1;letter-spacing:-2px;margin:10px 0 12px}h2,h3,p{margin-top:0}.hero p{color:#dceadc;max-width:600px;margin:0}.art{width:175px;flex-shrink:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:20px 0}.card,.panel{background:white;border:1px solid #dedfd5;border-radius:16px;box-shadow:0 3px 12px #253c2f08}.card{padding:18px 20px}.muted,.label{font-size:13px;color:#657469}.label{font-weight:650}.number{font-size:32px;font-weight:760;letter-spacing:-1px}.panel{padding:22px;margin-top:18px}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.bar h2{margin:0;font-size:23px;letter-spacing:-.7px}.primary{background:#286146;color:white}.primary:hover{background:#1d4d37}.soft,.action{background:#e7efe3;color:#28543d}.action{padding:6px 10px;margin:2px}.danger{background:#f8e8e4;color:#963e33}.filters{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}input,select{border:1px solid #cbd4ca;background:white;color:#26332e;border-radius:9px;padding:10px 12px;min-width:0}.filters input{flex:1;min-width:160px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#657469;background:#f3f5ef}td,th{padding:12px 10px;border-bottom:1px solid #e4e8df}td.title{font-weight:700}.status{display:inline-block;border-radius:20px;padding:3px 9px;font-size:12px;font-weight:700}.available{color:#246044;background:#e3f1dc}.borrowed{color:#88531c;background:#f8ebd3}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.grid h3{color:#286146;margin-bottom:7px}.grid p{margin:0;color:#526359}pre{background:#193d32;color:#e0f2dc;padding:18px;border-radius:12px;overflow:auto}dialog{border:1px solid #cbd4ca;border-radius:16px;width:min(430px,92vw);padding:24px;color:#26332e;box-shadow:0 14px 50px #193d3233}dialog::backdrop{background:#193d3266}form label{display:block;font-weight:650;margin:12px 0}form input,form select{display:block;width:100%;margin-top:5px}.buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}footer{text-align:center;color:#657469;font-size:13px;padding:24px}[hidden]{display:none!important}#notice{margin:12px 0;color:#286146;font-weight:600}@media(max-width:600px){main{padding:14px 12px}.hero{padding:22px}.art{display:none}.stats{gap:7px}.card,.panel{padding:12px}.number{font-size:24px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand"><span class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5q5-2 9 2 4-4 9-2v14q-5-2-9 1-4-3-9-1zM12 7v13"/></svg></span>StackShelf</div><nav><button class="active" id="catalogTab" onclick="show('catalog')">Book catalog</button><button id="loanTab" onclick="show('loans')">Loans</button><button id="guideTab" onclick="show('guide')">Project guide</button></nav></header>
+<main><section class="hero"><div><div class="eyebrow">Java Collection Framework project</div><h1>Library Management System</h1><p>Manage the book collection, record borrowing and returns, and track availability from one workspace.</p></div>
+<svg class="art" viewBox="0 0 175 140" aria-hidden="true"><rect x="17" y="38" width="29" height="88" rx="4" fill="#d5e6a8" transform="rotate(-7 31 82)"/><rect x="48" y="20" width="32" height="106" rx="4" fill="#e9bb78"/><rect x="84" y="32" width="29" height="94" rx="4" fill="#b5d5c0"/><rect x="123" y="39" width="29" height="87" rx="4" fill="#df9673" transform="rotate(12 137 82)"/><path d="M52 36h24m-24 72h24m12-58h21m-21 58h21M19 54h20" stroke="#53735a" stroke-width="4"/><path d="M5 128h165" stroke="#cce8ad" stroke-width="5" stroke-linecap="round"/></svg></section>
+<div class="stats"><div class="card"><div class="label">Total books</div><div class="number" id="total">0</div></div><div class="card"><div class="label">Available</div><div class="number" id="available">0</div></div><div class="card"><div class="label">On loan</div><div class="number" id="borrowed">0</div></div></div>
+<section id="catalog"><div class="panel"><div class="bar"><h2>Book catalog</h2><button class="primary" onclick="openBook()">+ Add book</button></div>
+<div class="filters"><input id="search" placeholder="Search title, author or ID…" aria-label="Search books" oninput="render()"><select id="filter" aria-label="Filter by status" onchange="render()"><option value="">All statuses</option><option value="available">Available</option><option value="borrowed">On loan</option></select><select id="sort" aria-label="Sort books" onchange="render()"><option value="id">Sort by ID</option><option value="title">Title A–Z</option></select></div>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Book title</th><th>Author</th><th>Status</th><th>Actions</th></tr></thead><tbody id="bookRows"></tbody></table></div><p class="muted" id="result" style="margin:12px 0 0"></p></div></section>
+<section id="loans" hidden><div class="panel"><h2>Current loans</h2><div class="scroll"><table><thead><tr><th>Book</th><th>Borrower</th><th>Borrowed on</th><th>Action</th></tr></thead><tbody id="loanRows"></tbody></table></div><p id="noLoans" class="muted">There are no active loans.</p></div></section>
+<section id="guide" hidden><div class="panel"><h2>Project overview</h2><p>A library system stores book information and tracks loans. Java collections provide flexible storage and fast retrieval.</p><div class="grid">
+<div class="card"><h3>HashMap</h3><p>Maps book IDs to book objects for quick lookups and updates.</p></div>
+<div class="card"><h3>ArrayList</h3><p>Holds a list of books or loan records for iteration and sorting.</p></div>
+<div class="card"><h3>TreeMap</h3><p>Maintains book IDs in sorted order for ordered traversal.</p></div>
+<div class="card"><h3>HashSet</h3><p>Stores unique values, such as book categories.</p></div></div></div>
+<div class="panel"><h2>Java example</h2><pre><code>import java.util.HashMap;
+
+public class Library {
+    public static void main(String[] args) {
+        HashMap&lt;Integer, String&gt; books = new HashMap&lt;&gt;();
+        books.put(101, "Database Systems");
+        System.out.println(books.get(101));
+        books.remove(101);
+    }
+}</code></pre><p class="muted">The interactive website uses JavaScript and browser storage. The example illustrates the corresponding Java collection operations.</p></div>
+<div class="panel"><h2>System flow</h2><pre> Librarian → Book catalog → Book records
+                    ↓
+           Borrow / Return → Loans</pre></div></section>
+<p id="notice" role="status"></p><p class="muted">Demo data is saved in this browser.</p></main>
+<dialog id="bookDialog"><form id="bookForm"><h2 id="bookHeading">Add book</h2><label>Book title<input id="titleInput" maxlength="120" required></label><label>Author<input id="authorInput" maxlength="100" required></label><div class="buttons"><button type="button" class="soft" onclick="$('bookDialog').close()">Cancel</button><button class="primary">Save book</button></div></form></dialog>
+<dialog id="borrowDialog"><form id="borrowForm"><h2>Borrow book</h2><p id="borrowTitle"></p><label>Borrower name<input id="borrower" required maxlength="80"></label><div class="buttons"><button type="button" class="soft" onclick="$('borrowDialog').close()">Cancel</button><button class="primary">Confirm loan</button></div></form></dialog>
+<footer>StackShelf · Library Management Project</footer>
+<script>
+const $=id=>document.getElementById(id);
+const seed=[
+{id:101,title:'Database Systems',author:'R. Elmasri',loan:null},
+{id:102,title:'Java: The Complete Reference',author:'Herbert Schildt',loan:null},
+{id:103,title:'Introduction to Algorithms',author:'Thomas H. Cormen',loan:null},
+{id:104,title:'Operating System Concepts',author:'Abraham Silberschatz',loan:null},
+{id:105,title:'Computer Networks',author:'Andrew S. Tanenbaum',loan:null}];
+let books;try{books=JSON.parse(localStorage.getItem('stackshelf-books'))??seed;if(!Array.isArray(books))books=seed}catch{books=seed}
+let editing=null, borrowing=null;
+function save(){try{localStorage.setItem('stackshelf-books',JSON.stringify(books))}catch{$('notice').textContent='Storage unavailable. Changes will last for this session.'}}
+function show(tab){for(const t of ['catalog','loans','guide']){$(t).hidden=t!==tab;$(t==='loans'?'loanTab':t+'Tab').classList.toggle('active',t===tab)}}
+function cell(tr,text,cls=''){const td=document.createElement('td');td.textContent=text;td.className=cls;tr.append(td);return td}
+function button(parent,label,cls,fn){const b=document.createElement('button');b.textContent=label;b.className=cls;b.onclick=fn;parent.append(b)}
+function render(){
+const loaned=books.filter(b=>b.loan);$('total').textContent=books.length;$('available').textContent=books.length-loaned.length;$('borrowed').textContent=loaned.length;
+const q=$('search').value.toLowerCase().trim(),f=$('filter').value;
+const list=books.filter(b=>(b.id+' '+b.title+' '+b.author).toLowerCase().includes(q)&&(!f||(b.loan?'borrowed':'available')===f)).sort((a,b)=>$('sort').value==='title'?a.title.localeCompare(b.title):a.id-b.id);
+$('bookRows').replaceChildren();
+for(const b of list){const tr=document.createElement('tr');cell(tr,b.id);cell(tr,b.title,'title');cell(tr,b.author);const s=cell(tr,'');const tag=document.createElement('span');tag.className='status '+(b.loan?'borrowed':'available');tag.textContent=b.loan?'On loan':'Available';s.append(tag);const a=cell(tr,'');button(a,b.loan?'Return':'Borrow','action',()=>b.loan?returnBook(b.id):openBorrow(b.id));button(a,'Edit','action',()=>openBook(b.id));button(a,'Delete','action danger',()=>deleteBook(b.id));$('bookRows').append(tr)}
+$('result').textContent='Showing '+list.length+' of '+books.length+' books'+(list.length?'':' · No matching books.');
+$('loanRows').replaceChildren();$('noLoans').hidden=loaned.length>0;
+for(const b of loaned){const tr=document.createElement('tr');cell(tr,b.title,'title');cell(tr,b.loan.name);cell(tr,b.loan.date);button(cell(tr,''),'Return','action',()=>returnBook(b.id));$('loanRows').append(tr)}
+}
+function openBook(id=null){editing=id;const b=books.find(x=>x.id===id);$('bookHeading').textContent=b?'Edit book':'Add book';$('titleInput').value=b?b.title:'';$('authorInput').value=b?b.author:'';$('bookDialog').showModal()}
+$('bookForm').onsubmit=e=>{e.preventDefault();const title=$('titleInput').value.trim(),author=$('authorInput').value.trim();if(!title||!author)return;if(editing!==null){Object.assign(books.find(b=>b.id===editing),{title,author})}else{const id=Math.max(100,...books.map(b=>b.id))+1;books.push({id,title,author,loan:null})}save();$('bookDialog').close();render();$('notice').textContent='Book saved.'};
+function deleteBook(id){const b=books.find(x=>x.id===id);if(b.loan){$('notice').textContent='Return the book before deleting it.';return}if(confirm('Delete this book from the catalog?')){books=books.filter(x=>x.id!==id);save();render();$('notice').textContent='Book deleted.'}}
+function openBorrow(id){borrowing=id;const b=books.find(x=>x.id===id);$('borrowTitle').textContent=b.title;$('borrower').value='';$('borrowDialog').showModal()}
+$('borrowForm').onsubmit=e=>{e.preventDefault();const name=$('borrower').value.trim();if(!name)return;const b=books.find(x=>x.id===borrowing);if(!b||b.loan)return;b.loan={name,date:new Date().toLocaleDateString()};save();$('borrowDialog').close();render();$('notice').textContent='Loan recorded.'};
+function returnBook(id){const b=books.find(x=>x.id===id);b.loan=null;save();render();$('notice').textContent='Book returned and available.'}
+render();
+</script></body></html>
